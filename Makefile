@@ -1,11 +1,14 @@
 BINARY_NAME ?= openvoxview
-.PHONY: ui backend
+.PHONY: ui backend test
 
 ui:
 	cd ui; yarn install; yarn build
 
 backend: ui
 	go build -o $(BINARY_NAME)
+
+test:
+	go test ./...
 
 develop-frontend: ui
 	cd ui; VUE_APP_BACKEND_BASE_ADDRESS=http://localhost:5000 yarn dev
