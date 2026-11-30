@@ -26,10 +26,6 @@ const (
 var configPath = flag.String("config", "", "path to the config file")
 var printVersion = flag.Bool("version", false, "prints version")
 
-func init() {
-	flag.Parse()
-}
-
 type ConfigPqlQuery struct {
 	Description string `mapstructure:"description"`
 	Query       string `mapstructure:"query"`

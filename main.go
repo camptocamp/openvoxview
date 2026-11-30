@@ -1,6 +1,7 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"io/fs"
 	"log/slog"
@@ -19,6 +20,8 @@ var (
 )
 
 func main() {
+	flag.Parse()
+
 	if config.PrintVersion(VERSION) {
 		return
 	}
